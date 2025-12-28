@@ -1,0 +1,33 @@
+{% extends 'yonetim/base.html' %} {% load static %} {% load crispy_forms_tags %}
+{% block title %}Giriş Yap - Site Yönetim Sistemi{% endblock %} 
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">
+          Giriş Yap
+          <!-- Login -->
+        </h5>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %} {{ form|crispy }}
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+              <!-- Login -->
+            </button>
+          </div>
+        </form>
+        <div class="text-center mt-3">
+          <p>
+            Hesabınız yok mu? <a href="{% url 'yonetim:kayit' %}">Kayıt Olun</a>
+            <!-- Don't have an account? Register -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

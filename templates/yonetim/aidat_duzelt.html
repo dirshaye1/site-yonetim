@@ -1,0 +1,34 @@
+{% extends 'yonetim/base.html' %} {% load static %} {% load crispy_forms_tags %}
+{% block title %}Aidat Düzelt - Site Yönetim Sistemi{% endblock %} 
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header bg-warning text-dark">
+        <h5 class="card-title mb-0">
+          Aidat Ödemesini Düzelt
+          <!-- Edit Payment -->
+        </h5>
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %} {{ form|crispy }}
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-warning">
+              <i class="fas fa-edit me-2"></i>Düzelt
+              <!-- Edit -->
+            </button>
+            <a
+              href="{% url 'yonetim:aidat_gecmis' %}"
+              class="btn btn-secondary"
+            >
+              <i class="fas fa-history me-2"></i>Ödeme Geçmişi
+              <!-- Payment History -->
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

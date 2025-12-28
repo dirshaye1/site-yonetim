@@ -1,0 +1,118 @@
+/* Genel Stiller */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Navbar Stilleri */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+/* Kart Stilleri */
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+/* Tablo Stilleri */
+.table th {
+    background-color: #f8f9fa;
+    border-top: none;
+}
+
+/* Form Stilleri */
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Buton Stilleri */
+.btn {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Alert Stilleri */
+.alert {
+    border: none;
+    border-radius: 0.25rem;
+}
+
+/* Responsive Düzenlemeler */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Özel Renkler */
+.bg-primary {
+    background-color: #007bff !important;
+}
+
+.bg-success {
+    background-color: #28a745 !important;
+}
+
+.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+/* Makbuz Görüntüleme */
+.makbuz-preview {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+}
+
+/* Kasa Durumu Kartları */
+.kasa-kart {
+    transition: transform 0.2s;
+}
+
+.kasa-kart:hover {
+    transform: translateY(-5px);
+}
+
+/* Düzeltme Talebi Durumları */
+.durum-beklemede {
+    color: #ffc107;
+}
+
+.durum-onaylandi {
+    color: #28a745;
+}
+
+.durum-reddedildi {
+    color: #dc3545;
+} 

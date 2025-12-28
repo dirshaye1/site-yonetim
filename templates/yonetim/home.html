@@ -1,0 +1,146 @@
+{% extends 'yonetim/base.html' %} {% load static %} 
+
+{% block title %}Ana Sayfa - Site Yönetim Sistemi{% endblock %} {% block content %}
+<div class="row">
+  <!-- Site Bilgileri -->
+  <div class="col-md-4 mb-4">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">Site Bilgileri</h5>
+      </div>
+      <div class="card-body">
+        {% if site %}
+        <p><strong>Site Adı:</strong> {{ site.ad }}</p>
+        <p><strong>Adres:</strong> {{ site.adres }}</p>
+        <p><strong>Daire Sayısı:</strong> {{ site.daire_sayisi }}</p>
+        <p><strong>IBAN:</strong> {{ site.iban }}</p>
+        <p><strong>Aylık Aidat:</strong> {{ site.aylik_aidat }} TL</p>
+        {% else %}
+        <p class="text-danger">Site bilgileri henüz girilmemiş.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Son Giderler -->
+  <div class="col-md-4 mb-4">
+    <div class="card">
+      <div class="card-header bg-danger text-white">
+        <h5 class="card-title mb-0">Son Giderler</h5>
+      </div>
+      <div class="card-body">
+        {% if giderler %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Tür</th>
+                <th>Tutar</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for gider in giderler %}
+              <tr>
+                <td>{{ gider.get_tur_display }}</td>
+                <td>{{ gider.tutar }} TL</td>
+                <td>{{ gider.tarih|date:"d.m.Y" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a
+          href="{% url 'yonetim:gider_liste' %}"
+          class="btn btn-sm btn-outline-danger"
+          >Tüm Giderler</a
+        >
+        {% else %}
+        <p>Henüz gider kaydı bulunmuyor.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Son Aidat Ödemeleri -->
+  <div class="col-md-4 mb-4">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5 class="card-title mb-0">Son Aidat Ödemeleri</h5>
+      </div>
+      <div class="card-body">
+        {% if aidat_odemeleri %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Daire Sahibi</th>
+                <th>Tutar</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for odeme in aidat_odemeleri %}
+              <tr>
+                <td>{{ odeme.daire_sahibi.user.get_full_name }}</td>
+                <td>{{ odeme.makbuz_tutari }} TL</td>
+                <td>{{ odeme.makbuz_tarihi|date:"d.m.Y" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if user.is_authenticated %}
+        <a
+          href="{% url 'yonetim:aidat_gecmis' %}"
+          class="btn btn-sm btn-outline-success"
+          >Tüm Ödemeler</a
+        >
+        {% endif %} {% else %}
+        <p>Henüz aidat ödemesi bulunmuyor.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hızlı Erişim Butonları -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">Hızlı Erişim</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-center gap-3">
+          {% if user.is_authenticated %}
+          <a href="{% url 'yonetim:aidat_odeme' %}" class="btn btn-success">
+            <i class="fas fa-money-bill-wave me-2"></i>Aidat Öde
+          </a>
+          <a href="{% url 'yonetim:aidat_gecmis' %}" class="btn btn-info">
+            <i class="fas fa-history me-2"></i>Ödeme Geçmişi
+          </a>
+          <a href="{% url 'yonetim:kasa_durumu' %}" class="btn btn-warning">
+            <i class="fas fa-calculator me-2"></i>Kasa Durumu
+          </a>
+          {% if user.is_staff %}
+          <a href="{% url 'yonetim:site_duzenle' %}" class="btn btn-primary">
+            <i class="fas fa-building me-2"></i>Site Yönetimi
+          </a>
+          <a href="{% url 'yonetim:gider_liste' %}" class="btn btn-danger">
+            <i class="fas fa-receipt me-2"></i>Gider Yönetimi
+          </a>
+          {% endif %} {% else %}
+          <a href="{% url 'yonetim:login' %}" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+          </a>
+          <a href="{% url 'yonetim:kayit' %}" class="btn btn-success">
+            <i class="fas fa-user-plus me-2"></i>Kayıt Ol
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
